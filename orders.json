@@ -6,7 +6,7 @@
   "total": "8100",
   "balance": "6500 ",
   "pay": "dop",
-  "status": "in transit to ph"
+  "status": "on hand"
  },
  {
   "u": "coerteen_",
@@ -15,7 +15,7 @@
   "total": "2700 ",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
+  "status": "on hand"
  },
  {
   "u": "eomdrift",
@@ -33,7 +33,7 @@
   "total": "360",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
+  "status": "delivered"
  },
  {
   "u": "nyoonbbi",
@@ -96,7 +96,7 @@
   "total": "800",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
+  "status": "delivered"
  },
  {
   "u": "dkxiia",
@@ -177,15 +177,6 @@
   "total": "500",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
- },
- {
-  "u": "acaiswir",
-  "code": "xi - 21",
-  "item": "hyeon vinyl set",
-  "total": "250",
-  "balance": "250",
-  "pay": "ooh",
   "status": "in transit to ph"
  },
  {
