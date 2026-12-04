@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>blissedful mails 🍀</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍀%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4fb;--card:#fff;--ink:#0b2a4a;--mute:#5b7391;--line:#cfe0f1;--accent:#1f5fbf;--accent-ink:#fff;--field:#f6faff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08131f;--card:#0f2033;--ink:#e6f0fb;--mute:#93a9c4;--line:#1f3a57;--accent:#6d9eeb;--accent-ink:#06131f;--field:#0b1a2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08131f;--card:#0f2033;--ink:#e6f0fb;--mute:#93a9c4;--line:#1f3a57;--accent:#6d9eeb;--accent-ink:#06131f;--field:#0b1a2a;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Comfortaa",system-ui,sans-serif;line-height:1.5}
+main{max-width:980px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:1.7rem;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 12px}
+.sub{color:var(--mute);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:600;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:8px 14px;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+button.del{background:transparent;color:#c0392b;border-color:transparent;padding:4px 8px}
+button.link{background:none;border:none;color:var(--mute);font-weight:400;font-size:.8rem;padding:0;text-decoration:underline}
+.search{flex:1;min-width:200px;font-size:1rem}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:600}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.82rem;font-weight:600}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.empty{color:var(--mute);padding:14px 0}
+.admin td input{width:100%;min-width:90px}.admin td input.w-s{min-width:70px}
+textarea{width:100%;min-height:90px}
+.note{color:var(--mute);font-size:.85rem;margin:8px 0 2px}
+.msg{margin-top:10px;font-size:.9rem}
+.sec{margin:16px 0 6px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const ORDER_ST=[
+{k:'secured',bg:'#073763',fg:'#ffffff'},
+{k:'in transit to proxy’s add',bg:'#cfe2f3',fg:'#0b1b33'},
+{k:'arrived at proxy’s int add',bg:'#8e7cc3',fg:'#150b2e'},
+{k:'in transit to ph',bg:'#6d9eeb',fg:'#0b1b33'},
+{k:'on hand',bg:'#0000ff',fg:'#ffffff'}];
+const PAH_ST=[
+{k:'searching',bg:'#93c47d',fg:'#10260a'},
+{k:'requesting condition',bg:'#6aa84f',fg:'#0b1b05'},
+{k:'found',bg:'#274e13',fg:'#ffffff'}];
+const PAY=['payo','dop','ooh'];
+// column: [field, label, 's' = narrow | array = dropdown options]; field "status" uses the set's statuses
+const SETS={
+ orders:{file:'orders.json',title:'Orders',st:ORDER_ST,def:'secured',start:'xi - 01',
+  cols:[['u','username'],['code','code order','s'],['item','item/s'],['total','total','s'],['balance','balance','s'],['pay','payment',PAY],['status','order status']]},
+ pahanap:{file:'pahanap.json',title:'Pahanap',st:PAH_ST,def:'searching',start:'xen - 1',
+  cols:[['u','username'],['code','pahanap code','s'],['card','photocard name'],['status','status']]}
+};
+Object.values(SETS).forEach(s=>{s.rows=[];s.sha=null;s.dirty=false});
+let buyerTab='orders',query='',adminFilter='',adminTab='orders',loadState='loading',admin=false,showLogin=false;
+const cfg={repo:guessRepo(),token:null};
+function guessRepo(){try{const l=localStorage.getItem('gh_r');if(l)return l}catch(e){}
+ const m=location.hostname.match(/^(.+)\.github\.io$/);if(!m)return '';const p=location.pathname.split('/')[1];return m[1]+'/'+(p||m[1]+'.github.io')}
+const getTok=()=>{try{return sessionStorage.getItem('gh_t')||localStorage.getItem('gh_t')||''}catch(e){return ''}};
+const dec=b=>decodeURIComponent(escape(atob(b.replace(/\n/g,''))));
+const enc=s=>btoa(unescape(encodeURIComponent(s)));
+
+function h(t,a={},...c){const e=document.createElement(t);
+ for(const k in a){if(k==='class')e.className=a[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),a[k]);else if(k==='value')e.value=a[k];else e.setAttribute(k,a[k])}
+ c.flat().filter(x=>x!=null&&x!==false).forEach(x=>e.append(x));return e}
+function pill(S,k){const s=S.st.find(x=>x.k===k);const p=h('span',{class:'pill'},k||'');
+ if(s){p.style.background=s.bg;p.style.color=s.fg}else{p.style.background='var(--line)'}return p}
+function note(t){const m=document.getElementById('msg');if(m)m.textContent=t}
+function setDirty(S){S.dirty=true;const b=document.getElementById('pub');if(b)b.textContent='Save changes •'}
+
+const OLD_STATUS={'in transit to ina/cn add':'in transit to proxy’s add'};
+function migrate(S){S.rows.forEach(r=>{if(OLD_STATUS[r.status])r.status=OLD_STATUS[r.status]})}
+async function gh(path,opt={}){
+ const r=await fetch('https://api.github.com/repos/'+cfg.repo+path,{...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+cfg.token,...(opt.headers||{})}});
+ if(!r.ok){const e=new Error(r.status===401?'wrong password.':r.status===404?'Repo or file not found, or the token can’t see it.':(r.status===409||r.status===422)?'The file changed on GitHub. Reload from GitHub, then redo your edit.':'GitHub error '+r.status);e.status=r.status;throw e}
+ return r.json()}
+async function pullSet(S){
+ try{const f=await gh('/contents/'+S.file);S.sha=f.sha;S.rows=JSON.parse(dec(f.content));migrate(S)}
+ catch(e){if(e.status===404){S.sha=null;S.rows=[]}else throw e}S.dirty=false}
+async function pullAll(){for(const S of Object.values(SETS))await pullSet(S)}
+async function loadPublic(){
+ loadState='ok';
+ for(const k in SETS){const S=SETS[k];
+  try{const r=await fetch(S.file+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;S.rows=await r.json();migrate(S)}
+  catch(e){S.rows=[];if(k==='orders')loadState='error'}}
+ render()}
+
+function matches(S){const q=query.trim().toLowerCase();return q?S.rows.filter(r=>(r.u||'').trim().toLowerCase()===q):[]}
+function buyerCard(){
+ const out=h('div',{style:'margin-top:12px'});
+ if(loadState==='loading'){out.append(h('div',{class:'empty'},'Loading…'));return out}
+ if(loadState==='error'&&!admin){out.append(h('div',{class:'empty'},'Couldn’t load the page data. Please refresh.'));return out}
+ if(!query.trim()){out.append(h('div',{class:'empty'},'Type your username to see your orders and pahanap requests.'));return out}
+ const S=SETS[buyerTab],m=matches(S),cols=S.cols.slice(1);
+ if(!m.length){out.append(h('div',{class:'empty'},'No '+S.title.toLowerCase()+' found for that username. Check the spelling, or message me if you think this is a mistake.'));return out}
+ out.append(h('div',{class:'wrap'},h('table',{},
+  h('thead',{},h('tr',{},cols.map(c=>h('th',{},c[1])))),
+  h('tbody',{},m.map(r=>h('tr',{},cols.map(c=>h('td',{},c[0]==='status'?pill(S,r.status):(r[c[0]]||'')))))))));
+ return out}
+function resultsView(){
+ const box=h('div');const q=query.trim();
+ if(q&&!matches(SETS[buyerTab]).length){const o=Object.keys(SETS).find(k=>matches(SETS[k]).length);if(o)buyerTab=o}
+ box.append(h('div',{class:'row',role:'tablist'},Object.keys(SETS).map(k=>{
+  const n=matches(SETS[k]).length,on=k===buyerTab;
+  return h('button',{class:on?'':'ghost',role:'tab','aria-selected':String(on),onclick:()=>{buyerTab=k;refreshRes()}},SETS[k].title+(q&&loadState!=='loading'?' ('+n+')':''))})));
+ box.append(buyerCard(),h('div',{class:'legend',style:'margin-top:14px'},SETS[buyerTab].st.map(x=>pill(SETS[buyerTab],x.k))));
+ return box}
+function refreshRes(){const r=document.getElementById('res');if(r){r.textContent='';r.append(resultsView())}}
+
+function nextCode(S){
+ let best=null,bn=-1;
+ S.rows.forEach(r=>{const m=(r.code||'').match(/^(.*?)(\d+)\s*$/);if(m&&+m[2]>bn){bn=+m[2];best=m}});
+ if(!best)return S.start;
+ return best[1]+String(bn+1).padStart(best[2].length,'0')}
+function blank(S){const r={};S.cols.forEach(c=>{const f=c[0];
+ r[f]=f==='status'?S.st[0].k:Array.isArray(c[2])?c[2][0]:f==='balance'?'0':f==='code'?nextCode(S):''});return r}
+
+function loginCard(){
+ const repo=h('input',{value:cfg.repo,placeholder:'username'});
+ const tok=h('input',{type:'password',placeholder:'password',autocomplete:'current-password'});
+ const keep=h('input',{type:'checkbox',id:'keep'});
+ const m=h('div',{class:'msg',id:'amsg',role:'status'});
+ const go=async()=>{
+  cfg.repo=repo.value.trim();cfg.token=tok.value.trim();
+  if(!/^[\w.-]+\/[\w.-]+$/.test(cfg.repo)||!cfg.token){m.textContent='Enter the repo as username and paste your token.';return}
+  m.textContent='Signing in…';
+  try{const r=await gh('');if(!r.permissions||!r.permissions.push)throw new Error('This token can read the repo but not write to it.');
+   await pullAll();admin=true;showLogin=false;loadState='ok';
+   try{(keep.checked?localStorage:sessionStorage).setItem('gh_t',cfg.token);localStorage.setItem('gh_r',cfg.repo)}catch(e){}
+   render()}
+  catch(e){admin=false;m.textContent=e.message}};
+ tok.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+ return h('section',{class:'card'},h('h2',{},'Admin login'),
+  h('p',{class:'note'},'me and my baby only'),
+  h('div',{class:'row'},repo,tok,h('button',{onclick:go},'Sign in')),
+  h('label',{class:'note',style:'display:block'},keep,' Stay signed in on this device'),m)}
+
+function adminCard(){
+ const S=SETS[adminTab];const body=h('tbody');
+ const f=adminFilter.trim().toLowerCase();
+ S.rows.forEach((r,i)=>{
+  if(f&&!Object.values(r).join(' ').toLowerCase().includes(f))return;
+  const tds=S.cols.map(c=>{const fld=c[0],opt=c[2];
+   if(fld==='status'||Array.isArray(opt)){const list=fld==='status'?S.st.map(s=>s.k):opt;
+    const sel=h('select',{onchange:e=>{r[fld]=e.target.value;setDirty(S)}},list.map(p=>h('option',{value:p},p)));sel.value=r[fld]||list[0];return h('td',{},sel)}
+   return h('td',{},h('input',{class:opt==='s'?'w-s':'',value:r[fld]||'',oninput:e=>{r[fld]=e.target.value;setDirty(S)}}))});
+  body.append(h('tr',{},tds,h('td',{},h('button',{class:'del','aria-label':'Delete row',onclick:()=>{S.rows.splice(i,1);setDirty(S);render()}},'✕'))))});
+ const paste=h('textarea',{placeholder:'Paste rows copied from your Google Sheet: '+S.cols.map(c=>c[1]).join(', ')});
+ return h('section',{class:'card admin'},
+  h('h2',{},'Admin panel'),
+  h('div',{class:'row'},Object.keys(SETS).map(k=>h('button',{class:k===adminTab?'':'ghost',onclick:()=>{adminTab=k;adminFilter='';render()}},SETS[k].title))),
+  h('p',{class:'note'},'Only you can save changes. Saving updates '+S.file+' in your repo, and the public page refreshes in about a minute.'),
+  h('div',{class:'row'},
+   h('button',{onclick:()=>{adminFilter='';S.rows.unshift(blank(S));setDirty(S);render()}},'Add row'),
+   h('input',{class:'search',placeholder:'Filter rows',value:adminFilter,oninput:e=>{adminFilter=e.target.value;render(e.target.selectionStart)}}),
+   h('button',{id:'pub',onclick:save},S.dirty?'Save changes •':'Save changes'),
+   h('button',{class:'ghost',onclick:async()=>{try{await pullSet(S);render();note('Reloaded from GitHub.')}catch(e){note(e.message)}}},'Reload from GitHub'),
+   h('button',{class:'ghost',onclick:signOut},'Sign out')),
+  h('div',{class:'wrap',style:'margin-top:12px'},h('table',{},
+   h('thead',{},h('tr',{},S.cols.map(c=>h('th',{},c[1])),h('th',{}))),body)),
+  S.rows.length?null:h('div',{class:'empty'},'Nothing here yet.'),
+  h('h2',{style:'margin-top:20px'},'Import from sheet'),paste,
+  h('div',{class:'row',style:'margin-top:8px'},h('button',{class:'ghost',onclick:()=>importRows(S,paste.value)},'Import pasted rows'),
+   h('span',{class:'note'},'imported rows start as “'+S.def+'”. Change them here.')),
+  h('div',{class:'msg',id:'msg',role:'status'}))}
+
+function importRows(S,text){
+ let n=0;const added=[];
+ text.split(/\r?\n/).forEach(line=>{
+  const c=line.split('\t');if(c.length<2||!c[0].trim()||c[0].trim().toLowerCase().startsWith('username'))return;
+  const r={};
+  S.cols.forEach((col,i)=>{const fld=col[0],opt=col[2];let v=(c[i]||'').trim();
+   if(fld==='status'){v=v.toLowerCase();r[fld]=S.st.some(x=>x.k===v)?v:S.def}
+   else if(Array.isArray(opt)){v=v.toLowerCase();r[fld]=opt.includes(v)?v:opt[0]}
+   else r[fld]=v});
+  added.push(r);n++});S.rows.unshift(...added);
+ setDirty(S);render();note(n?`Imported ${n} rows. Press Save changes to publish them.`:'Nothing imported. Copy the rows straight from the sheet so the columns are tab-separated.')}
+
+async function save(){
+ const S=SETS[adminTab];note('Saving…');
+ try{const body={message:'Update '+S.file,content:enc(JSON.stringify(S.rows,null,1))};if(S.sha)body.sha=S.sha;
+  const r=await gh('/contents/'+S.file,{method:'PUT',body:JSON.stringify(body)});
+  S.sha=r.content.sha;S.dirty=false;render();note('Saved. The public page updates in about a minute.')}
+ catch(e){note(e.message)}}
+function signOut(){admin=false;cfg.token=null;try{sessionStorage.removeItem('gh_t');localStorage.removeItem('gh_t')}catch(e){}loadState='loading';render();loadPublic()}
+
+function render(caret){
+ const app=document.getElementById('app');app.textContent='';
+ const q=h('input',{class:'search',id:'q',type:'search',placeholder:'your username',value:query,oninput:e=>{query=e.target.value;refreshRes()}});
+ app.append(h('h1',{},'blissedful mails 🍀'),h('p',{class:'sub'},'Check your orders and pahanap requests.'),
+  h('section',{class:'card'},h('div',{class:'row'},q),h('div',{id:'res',style:'margin-top:12px'},resultsView())));
+ if(admin)app.append(adminCard());
+ else if(showLogin)app.append(loginCard());
+ else app.append(h('button',{class:'link',onclick:()=>{showLogin=true;render()}},'admin'));
+ if(typeof caret==='number'){const f=app.querySelector('.admin input.search');if(f){f.focus();f.setSelectionRange(caret,caret)}}}
+
+render();loadPublic();
+(async()=>{const t=getTok();if(!t||!cfg.repo)return;cfg.token=t;
+ try{await pullAll();admin=true;loadState='ok';render()}catch(e){cfg.token=null}})();
+</script>
+</body>
+</html>
