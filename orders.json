@@ -592,5 +592,41 @@
   "balance": "0",
   "pay": "payo",
   "status": "in transit to ph"
+ },
+ {
+  "u": "4mkhyck",
+  "code": "xi - 68",
+  "item": "keonho yzy  + kono pink",
+  "total": "2510",
+  "balance": "2510",
+  "pay": "dop",
+  "status": "secured"
+ },
+ {
+  "u": "souj4hn",
+  "code": "xi - 69",
+  "item": "jju manliligaw + jju yzy",
+  "total": "2510",
+  "balance": "2510",
+  "pay": "dop",
+  "status": "secured"
+ },
+ {
+  "u": "bIurgirl",
+  "code": "xi - 70",
+  "item": "james weverse + jju nganga",
+  "total": "2510",
+  "balance": "2510",
+  "pay": "dop",
+  "status": "secured"
+ },
+ {
+  "u": "ccaesrz",
+  "code": "xi - 71",
+  "item": "hyeon bbg na pumutok + hyeon blep",
+  "total": "2510",
+  "balance": "1000",
+  "pay": "dop",
+  "status": "secured"
  }
 ]
