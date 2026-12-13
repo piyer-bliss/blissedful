@@ -691,5 +691,158 @@
   "balance": "0",
   "pay": "dop",
   "status": "secured"
+ },
+ {
+  "u": "_fESHyeon_",
+  "code": "xi - 80",
+  "item": "hyeon muart + lamb hyeon",
+  "total": "4110",
+  "balance": "2110",
+  "pay": "dop",
+  "status": "secured"
+ },
+ {
+  "u": "cortsieon",
+  "code": "xi - 81",
+  "item": "mitin target + mitin kpopnara",
+  "total": "1760",
+  "balance": "960",
+  "pay": "dop",
+  "status": "secured"
+ },
+ {
+  "u": "wonuos",
+  "code": "xi - 82",
+  "item": "jju sg25 + jju twirls hair + jjami wink + jju target",
+  "total": "3510",
+  "balance": "3510",
+  "pay": "dop",
+  "status": "secured"
+ },
+ {
+  "u": "eomseanea",
+  "code": "xi - 83",
+  "item": "pumutok na bbg + shiba kono",
+  "total": "1760",
+  "balance": "1760",
+  "pay": "dop",
+  "status": "secured"
+ },
+ {
+  "u": "caesrz",
+  "code": "xi - 84",
+  "item": "bbg hyeon + matcha hyeon + muart hyeon + m2u hyeon",
+  "total": "3510",
+  "balance": "1510",
+  "pay": "dop",
+  "status": "secured"
+ },
+ {
+  "u": "_oreenje",
+  "code": "xi - 85",
+  "item": "jju snow + jjami wink",
+  "total": "1760",
+  "balance": "885",
+  "pay": "dop",
+  "status": "secured"
+ },
+ {
+  "u": "mrtnprodigy",
+  "code": "xi - 86",
+  "item": "mitin cotl + jjami peace",
+  "total": "1760",
+  "balance": "0",
+  "pay": "dop",
+  "status": "secured"
+ },
+ {
+  "u": "keonjjumails",
+  "code": "xi - 87",
+  "item": "jju kamot + keonho kkt",
+  "total": "1760",
+  "balance": "885",
+  "pay": "dop",
+  "status": "secured"
+ },
+ {
+  "u": "hrjnzz",
+  "code": "xi - 88",
+  "item": "jju salamin",
+  "total": "710",
+  "balance": "710",
+  "pay": "dop",
+  "status": "secured"
+ },
+ {
+  "u": "Alwysjy_7",
+  "code": "xi - 89",
+  "item": "jju tuhod",
+  "total": "1110",
+  "balance": "0",
+  "pay": "dop",
+  "status": "secured"
+ },
+ {
+  "u": "st4rjju",
+  "code": "xi - 90",
+  "item": " jju everline",
+  "total": "410",
+  "balance": "0",
+  "pay": "dop",
+  "status": "secured"
+ },
+ {
+  "u": "_jjugii",
+  "code": "xi - 91",
+  "item": "jju soundwave",
+  "total": "410",
+  "balance": "0",
+  "pay": "dop",
+  "status": "secured"
+ },
+ {
+  "u": "hoonoopy",
+  "code": "xi - 92",
+  "item": "jju red ver. + jjami street ver. + jju pink ver. + kono cotl 1 + kono acai + jju cotl 2",
+  "total": "92",
+  "balance": "0",
+  "pay": "dop",
+  "status": "in transit to ph"
+ },
+ {
+  "u": "ccaesrz",
+  "code": "xi - 93",
+  "item": "kono aladin + jju street ver",
+  "total": "34",
+  "balance": "0",
+  "pay": "dop",
+  "status": "on hand"
+ },
+ {
+  "u": "ahnkeonni",
+  "code": "xi - 94",
+  "item": "mitin pypd",
+  "total": "22",
+  "balance": "0",
+  "pay": "dop",
+  "status": "in transit to ph"
+ },
+ {
+  "u": "chaowfuh",
+  "code": "xi - 95",
+  "item": "hyeon white ver.",
+  "total": "32",
+  "balance": "0",
+  "pay": "dop",
+  "status": "in transit to ph"
+ },
+ {
+  "u": "coertopia",
+  "code": "xi - 96",
+  "item": "jjami street ver",
+  "total": "22",
+  "balance": "0",
+  "pay": "dop",
+  "status": "in transit to ph"
  }
 ]
