@@ -862,5 +862,15 @@
   "balance": "0",
   "pay": "dop",
   "status": "on hand"
+ },
+ {
+  "u": "nckchwmein",
+  "code": "xi - 99",
+  "item": "mitin bread + jju nganga",
+  "total": "1410",
+  "balance": "0",
+  "pay": "dop",
+  "status": "secured",
+  "added": "2026-12-13T14:48:06.996Z"
  }
 ]
