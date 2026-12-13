@@ -852,7 +852,7 @@
   "total": "22",
   "balance": "0",
   "pay": "dop",
-  "status": "secured"
+  "status": "on hand"
  },
  {
   "u": "a1yazisy",
@@ -861,6 +861,6 @@
   "total": "32",
   "balance": "0",
   "pay": "dop",
-  "status": "secured"
+  "status": "on hand"
  }
 ]
