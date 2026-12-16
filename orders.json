@@ -409,7 +409,7 @@
   "code": "xi - 47",
   "item": "hyeon sw + hyeon salamin",
   "total": "1760",
-  "balance": "860",
+  "balance": "0",
   "pay": "dop",
   "status": "arrived at proxy’s int add"
  },
@@ -544,7 +544,7 @@
   "code": "xi - 62",
   "item": "hyeon bbg",
   "total": "1610",
-  "balance": "810",
+  "balance": "800",
   "pay": "dop",
   "status": "in transit to proxy’s add"
  },
