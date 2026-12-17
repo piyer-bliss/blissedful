@@ -1052,5 +1052,15 @@
   "pay": "dop",
   "status": "on hand",
   "added": "2026-12-16T17:39:17.635Z"
+ },
+ {
+  "u": "cortmailz",
+  "code": "xi - 118",
+  "item": "kono adidas",
+  "total": "1100",
+  "balance": "1100",
+  "pay": "dop",
+  "status": "secured",
+  "added": "2026-12-17T04:25:16.262Z"
  }
 ]
