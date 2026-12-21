@@ -42,7 +42,7 @@
   "total": "500",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
+  "status": "proxy’s ph add"
  },
  {
   "u": "1overs0ne_",
@@ -51,7 +51,7 @@
   "total": "850",
   "balance": "425",
   "pay": "dop",
-  "status": "in transit to ph"
+  "status": "proxy’s ph add"
  },
  {
   "u": "haartlina",
@@ -60,7 +60,7 @@
   "total": "650",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
+  "status": "proxy’s ph add"
  },
  {
   "u": "bibblerain",
@@ -78,7 +78,7 @@
   "total": "4100",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
+  "status": "proxy’s ph add"
  },
  {
   "u": "eomdrift",
@@ -87,7 +87,7 @@
   "total": "600",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
+  "status": "on hand"
  },
  {
   "u": "user762829",
@@ -105,7 +105,7 @@
   "total": "1050",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
+  "status": "delivered"
  },
  {
   "u": "cortiseon",
@@ -114,7 +114,7 @@
   "total": "1200",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
+  "status": "proxy’s ph add"
  },
  {
   "u": "cortmailz",
@@ -123,7 +123,7 @@
   "total": "1200",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
+  "status": "proxy’s ph add"
  },
  {
   "u": "coerteen_",
@@ -132,7 +132,7 @@
   "total": "1200",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
+  "status": "proxy’s ph add"
  },
  {
   "u": "jjutrutle",
@@ -141,7 +141,7 @@
   "total": "500",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
+  "status": "proxy’s ph add"
  },
  {
   "u": "mrtnprodigy",
@@ -150,7 +150,7 @@
   "total": "1000",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
+  "status": "proxy’s ph add"
  },
  {
   "u": "luvkonjju",
@@ -159,7 +159,7 @@
   "total": "500",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
+  "status": "proxy’s ph add"
  },
  {
   "u": "ccaesrz",
@@ -168,7 +168,7 @@
   "total": "900",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
+  "status": "proxy’s ph add"
  },
  {
   "u": "cortmailz",
@@ -177,16 +177,7 @@
   "total": "500",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
- },
- {
-  "u": "kkeonju",
-  "code": "xi - 22",
-  "item": "kono vinyl set",
-  "total": "250",
-  "balance": "250",
-  "pay": "ooh",
-  "status": "in transit to ph"
+  "status": "proxy’s ph add"
  },
  {
   "u": "jjucotl",
@@ -195,7 +186,7 @@
   "total": "1800",
   "balance": "0",
   "pay": "payo",
-  "status": "in transit to ph"
+  "status": "proxy’s ph add"
  },
  {
   "u": "eomdrift",
@@ -222,7 +213,7 @@
   "total": "900",
   "balance": "0",
   "pay": "payo",
-  "status": "arrived at proxy’s int add"
+  "status": "in transit to ph"
  },
  {
   "u": "njlrrhn_09",
@@ -231,7 +222,7 @@
   "total": "900",
   "balance": "0",
   "pay": "payo",
-  "status": "arrived at proxy’s int add"
+  "status": "in transit to ph"
  },
  {
   "u": "odiloves",
@@ -240,7 +231,7 @@
   "total": "900",
   "balance": "0",
   "pay": "payo",
-  "status": "arrived at proxy’s int add"
+  "status": "in transit to ph"
  },
  {
   "u": "eomwant",
@@ -249,7 +240,7 @@
   "total": "1100",
   "balance": "0",
   "pay": "payo",
-  "status": "arrived at proxy’s int add"
+  "status": "in transit to ph"
  },
  {
   "u": "eiseiswater",
@@ -258,7 +249,7 @@
   "total": "500",
   "balance": "0",
   "pay": "payo",
-  "status": "arrived at proxy’s int add"
+  "status": "proxy’s ph add"
  },
  {
   "u": "eomdrift",
@@ -267,7 +258,7 @@
   "total": "500",
   "balance": "0",
   "pay": "payo",
-  "status": "arrived at proxy’s int add"
+  "status": "proxy’s ph add"
  },
  {
   "u": "jjucotl",
@@ -276,7 +267,7 @@
   "total": "1110",
   "balance": "0",
   "pay": "payo",
-  "status": "arrived at proxy’s int add"
+  "status": "in transit to ph"
  },
  {
   "u": "xoxsien",
@@ -285,7 +276,7 @@
   "total": "1110",
   "balance": "0",
   "pay": "payo",
-  "status": "arrived at proxy’s int add"
+  "status": "in transit to ph"
  },
  {
   "u": "gfnieomsean",
@@ -303,7 +294,7 @@
   "total": "1110",
   "balance": "0",
   "pay": "payo",
-  "status": "arrived at proxy’s int add"
+  "status": "in transit to ph"
  },
  {
   "u": "aegiikeon",
@@ -312,7 +303,7 @@
   "total": "2010",
   "balance": "0",
   "pay": "payo",
-  "status": "arrived at proxy’s int add"
+  "status": "proxy’s ph add"
  },
  {
   "u": "kximchie",
@@ -321,7 +312,7 @@
   "total": "810",
   "balance": "0",
   "pay": "payo",
-  "status": "arrived at proxy’s int add"
+  "status": "proxy’s ph add"
  },
  {
   "u": "cortsieon",
@@ -330,7 +321,7 @@
   "total": "1210",
   "balance": "0",
   "pay": "payo",
-  "status": "arrived at proxy’s int add"
+  "status": "in transit to ph"
  },
  {
   "u": "coerteen",
@@ -339,7 +330,7 @@
   "total": "1310",
   "balance": "0",
   "pay": "payo",
-  "status": "arrived at proxy’s int add"
+  "status": "proxy’s ph add"
  },
  {
   "u": "cortmailz",
@@ -348,7 +339,7 @@
   "total": "1510",
   "balance": "0",
   "pay": "payo",
-  "status": "arrived at proxy’s int add"
+  "status": "proxy’s ph add"
  },
  {
   "u": "cortsieon",
