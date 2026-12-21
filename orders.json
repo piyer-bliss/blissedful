@@ -770,8 +770,8 @@
   "item": "jju tuhod",
   "total": "1110",
   "balance": "0",
-  "pay": "dop",
-  "status": "secured"
+  "pay": "payo",
+  "status": "delivered"
  },
  {
   "u": "st4rjju",
@@ -779,8 +779,8 @@
   "item": " jju everline",
   "total": "410",
   "balance": "0",
-  "pay": "dop",
-  "status": "secured"
+  "pay": "payo",
+  "status": "delivered"
  },
  {
   "u": "_jjugii",
@@ -788,8 +788,8 @@
   "item": "jju soundwave",
   "total": "410",
   "balance": "0",
-  "pay": "dop",
-  "status": "secured"
+  "pay": "payo",
+  "status": "delivered"
  },
  {
   "u": "hoonoopy",
@@ -860,7 +860,7 @@
   "item": "mitin bread + jju nganga",
   "total": "1410",
   "balance": "0",
-  "pay": "dop",
+  "pay": "payo",
   "status": "secured",
   "added": "2026-12-13T14:48:06.996Z"
  },
@@ -879,8 +879,8 @@
   "code": "xi - 101",
   "item": " kono memkit + mitin bread",
   "total": "1222",
-  "balance": "1222",
-  "pay": "dop",
+  "balance": "0",
+  "pay": "payo",
   "status": "secured",
   "added": "2026-12-16T17:21:21.140Z"
  },
@@ -1000,7 +1000,7 @@
   "item": "kono muart + jju cat",
   "total": "2322",
   "balance": "0",
-  "pay": "dop",
+  "pay": "payo",
   "status": "secured",
   "added": "2026-12-16T17:33:36.430Z"
  },
@@ -1010,7 +1010,7 @@
   "item": " jjami wink + jju cu",
   "total": "1222",
   "balance": "0",
-  "pay": "dop",
+  "pay": "payo",
   "status": "secured",
   "added": "2026-12-16T17:34:43.265Z"
  },
@@ -1030,7 +1030,7 @@
   "item": "juhoon weverse lucky draw",
   "total": "450",
   "balance": "0",
-  "pay": "dop",
+  "pay": "payo",
   "status": "on hand",
   "added": "2026-12-16T17:38:37.141Z"
  },
@@ -1040,7 +1040,7 @@
   "item": "jju pypd",
   "total": "500",
   "balance": "0",
-  "pay": "dop",
+  "pay": "payo",
   "status": "on hand",
   "added": "2026-12-16T17:39:17.635Z"
  },
@@ -1049,9 +1049,9 @@
   "code": "xi - 118",
   "item": "kono adidas",
   "total": "1100",
-  "balance": "1100",
-  "pay": "dop",
-  "status": "secured",
+  "balance": "0",
+  "pay": "payo",
+  "status": "on hand",
   "added": "2026-12-17T04:25:16.262Z"
  }
 ]
