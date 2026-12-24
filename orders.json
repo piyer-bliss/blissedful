@@ -1053,5 +1053,95 @@
   "pay": "payo",
   "status": "on hand",
   "added": "2026-12-17T04:25:16.262Z"
+ },
+ {
+  "u": "wonuos",
+  "code": "xi - 119",
+  "item": "yzy slat pob set",
+  "total": "13600",
+  "balance": "6800",
+  "pay": "dop",
+  "status": "secured",
+  "added": "2026-12-24T02:49:45.694Z"
+ },
+ {
+  "u": "eomseanea",
+  "code": "xi - 120",
+  "item": "yzy slat pob set",
+  "total": "13600",
+  "balance": "6800",
+  "pay": "dop",
+  "status": "secured",
+  "added": "2026-12-24T02:52:05.218Z"
+ },
+ {
+  "u": "odiloves",
+  "code": "xi - 121",
+  "item": "yzy slat pob set",
+  "total": "3400",
+  "balance": "1700",
+  "pay": "dop",
+  "status": "secured",
+  "added": "2026-12-24T02:53:17.714Z"
+ },
+ {
+  "u": "matchafortwo",
+  "code": "xi - 122",
+  "item": "yzy slat pob set",
+  "total": "3400",
+  "balance": "1700",
+  "pay": "dop",
+  "status": "secured",
+  "added": "2026-12-24T02:53:46.344Z"
+ },
+ {
+  "u": "nyoonbbi",
+  "code": "xi - 123",
+  "item": "yzy slat pob set",
+  "total": "3400",
+  "balance": "1700",
+  "pay": "dop",
+  "status": "secured",
+  "added": "2026-12-24T02:54:43.543Z"
+ },
+ {
+  "u": "aceseung_cheol",
+  "code": "xi - 124",
+  "item": "yzy slat seonghyeon",
+  "total": "700",
+  "balance": "350",
+  "pay": "dop",
+  "status": "secured",
+  "added": "2026-12-24T02:56:10.692Z"
+ },
+ {
+  "u": "alwayswithneos_",
+  "code": "xi - 125",
+  "item": "yzy slat keonho",
+  "total": "700",
+  "balance": "350",
+  "pay": "dop",
+  "status": "secured",
+  "added": "2026-12-24T02:57:19.835Z"
+ },
+ {
+  "u": "kachaojjami",
+  "code": "xi - 126",
+  "item": "yzy slat james",
+  "total": "700",
+  "balance": "700",
+  "pay": "dop",
+  "status": "secured",
+  "added": "2026-12-24T02:58:05.306Z"
+ },
+ {
+  "u": "wonuos",
+  "code": "xi - 127",
+  "item": "aaa jjami",
+  "total": "900",
+  "balance": "900",
+  "pay": "dop",
+  "status": "proxy’s ph add",
+  "added": "2026-12-24T02:58:36.385Z"
  }
 ]
