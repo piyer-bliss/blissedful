@@ -1263,5 +1263,35 @@
   "pay": "dop",
   "status": "secured",
   "added": "2026-12-30T07:01:26.253Z"
+ },
+ {
+  "u": "ccaesrz",
+  "code": "xi - 140",
+  "item": "yung muart + matcha hyeon + m2u + hyeon yzy bbg",
+  "total": "2000",
+  "balance": " 1500",
+  "pay": "dop",
+  "status": "arrived at proxy’s int add",
+  "added": "2026-12-30T07:37:55.581Z"
+ },
+ {
+  "u": "ccaesrz",
+  "code": "xi - 141",
+  "item": "hyeon olive young",
+  "total": "850",
+  "balance": "850",
+  "pay": "payo",
+  "status": "in transit to proxy’s add",
+  "added": "2026-12-30T07:39:25.768Z"
+ },
+ {
+  "u": "",
+  "code": "xi - 142",
+  "item": "",
+  "total": "",
+  "balance": "0",
+  "pay": "payo",
+  "status": "secured",
+  "added": "2026-12-30T07:39:53.347Z"
  }
 ]
