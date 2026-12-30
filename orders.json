@@ -535,8 +535,8 @@
   "code": "xi - 62",
   "item": "hyeon bbg",
   "total": "1610",
-  "balance": "800",
-  "pay": "dop",
+  "balance": "0",
+  "pay": "payo",
   "status": "in transit to ph"
  },
  {
@@ -607,8 +607,8 @@
   "code": "xi - 71",
   "item": "hyeon bbg na pumutok + hyeon blep",
   "total": "2510",
-  "balance": "1000",
-  "pay": "dop",
+  "balance": "0",
+  "pay": "payo",
   "status": "in transit to proxy’s add"
  },
  {
@@ -625,8 +625,8 @@
   "code": "xi - 73",
   "item": "pink kono + hyeonbread",
   "total": "1510",
-  "balance": "500",
-  "pay": "dop",
+  "balance": "0",
+  "pay": "payo",
   "status": "in transit to proxy’s add"
  },
  {
@@ -1267,8 +1267,8 @@
  {
   "u": "ccaesrz",
   "code": "xi - 140",
-  "item": "yung muart + matcha hyeon + m2u + hyeon yzy bbg",
-  "total": "2000",
+  "item": "muart + matcha hyeon + m2u + hyeon yzy bbg",
+  "total": "3500",
   "balance": " 1500",
   "pay": "dop",
   "status": "arrived at proxy’s int add",
@@ -1279,9 +1279,9 @@
   "code": "xi - 141",
   "item": "hyeon olive young",
   "total": "850",
-  "balance": "850",
+  "balance": "0",
   "pay": "payo",
-  "status": "in transit to proxy’s add",
+  "status": "secured",
   "added": "2026-12-30T07:39:25.768Z"
  },
  {
